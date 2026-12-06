@@ -78,6 +78,7 @@
  {
   obj = DotNetObjectReference.Create(this);
   await Util.ConfirmDialog("Remove this Task?<br><br><b>#" + t.TaskID + ": " + t.Title, t.TaskID, obj, ConfirmedRemoveTask);
+  obj.Dispose();
  }
 
  /// <summary>

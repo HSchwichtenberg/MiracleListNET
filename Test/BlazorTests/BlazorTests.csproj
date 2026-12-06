@@ -24,6 +24,7 @@
  <ItemGroup>
   <ProjectReference Include="..\..\src\ITVisions.Blazor\ITVisions.Blazor.csproj" />
   <ProjectReference Include="..\..\src\MiracleList_BS\MiracleList_BS.csproj" />
+  <ProjectReference Include="..\..\src\MiracleList_BU.Client\MiracleList_BU.Client.csproj" />
   <ProjectReference Include="..\..\src\MLBlazorRCL\MLBlazorRCL.csproj" />
  </ItemGroup>
 

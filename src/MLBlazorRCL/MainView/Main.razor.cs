@@ -346,6 +346,7 @@ public partial class Main : IAsyncDisposable
  {
   obj = DotNetObjectReference.Create(this);
   await Util.ConfirmDialog("Löschen der Kategorie #" + c.CategoryID + " mit " + c.TaskSet.Count + " Aufgaben?", c.CategoryID, obj, ConfirmedRemoveCategory);
+  obj.Dispose();
  }
 
  /// <summary>

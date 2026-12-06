@@ -73,5 +73,4 @@ public class MLHub : Hub<IMLHubV2>
   // w.WriteLine(logMessage + "\n");
   //}
  }
-
 }

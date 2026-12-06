@@ -109,7 +109,7 @@ public class LoginModel : ComponentBase
    // Set the Backend-URL for the Proxy
    var url = "https://miraclelistbackend.azurewebsites.net/";
    LoginInfo li = await ((IMLAuthenticationStateProvider)mLAuthenticationStateProvider).LogIn(Q_User, Q_Password, url);
-   if (li != null && String.IsNullOrEmpty(li.Message)) { NavigationManager.NavigateTo("/app",ForceReload); return; }
+   if (li != null && String.IsNullOrEmpty(li.Message)) { NavigationManager.NavigateTo("/app", ForceReload); return; }
   }
  }
 
@@ -131,7 +131,6 @@ public class LoginModel : ComponentBase
 
   if (loginInfo != null && String.IsNullOrEmpty(loginInfo.Message))
   {
-
    /// TODO: Das würde ich gerne machen, bringt aber bUnit zum Absturz ("System.InvalidOperationException : Queue empty.")
    //var u = (await authenticationStateTask).User;
    //if (u.Identity.IsAuthenticated)
@@ -144,7 +143,7 @@ public class LoginModel : ComponentBase
     LoginStatus = "";
     // DEMO: 32. NavigationManager
     Util.Log("Login.DoLogin: Login OK!");
-    NavigationManager.NavigateTo("/main", ForceReload); 
+    NavigationManager.NavigateTo("/main", ForceReload);
     return;
    }
    else

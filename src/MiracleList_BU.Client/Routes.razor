@@ -7,7 +7,8 @@
 @inject LazyAssemblyLoader LazyAssemblyLoader
 
 <Router AppAssembly="@typeof(_Imports).Assembly"
-								AdditionalAssemblies="new[] { typeof(Client._Imports).Assembly, typeof(MLBlazorRCL.Login.Login).Assembly, typeof(Samples.SamplesList).Assembly }"
+								AdditionalAssemblies="additionalAssemblies"
+								OnNavigateAsync="@OnNavigateAsync"
 								NotFoundPage="typeof(MLBlazorRCL.NotFound)">
 
 	<Navigating>
@@ -54,18 +55,36 @@
 </Router>
 
 @code {
-	// --------------- Für Lazy Loading
-	private List<Assembly> lazyLoadedAssemblies =
-				new List<Assembly>();
+	private readonly List<Assembly> additionalAssemblies = new()
+	{
+		typeof(Client._Imports).Assembly,
+		typeof(MLBlazorRCL.Login.Login).Assembly,
+		typeof(Samples.SamplesList).Assembly
+	};
 
 	private async Task OnNavigateAsync(NavigationContext args)
 	{
+		args.CancellationToken.ThrowIfCancellationRequested();
 		Console.WriteLine("OnNavigateAsync: " + args.Path);
-		if (args.Path.Contains("samples", StringComparison.OrdinalIgnoreCase))
+		if (args.Path.Contains("samples", StringComparison.OrdinalIgnoreCase) &&
+			!additionalAssemblies.Contains(typeof(Samples.SamplesList).Assembly))
 		{
 			Console.WriteLine("Lazy Loading SamplesRCL.wasm...");
-			var assemblies = await LazyAssemblyLoader.LoadAssembliesAsync(new string[] { "SamplesRCL.wasm" });
-			lazyLoadedAssemblies.AddRange(assemblies);
+			await AddAssembliesAsync(
+				async () => await LazyAssemblyLoader.LoadAssembliesAsync(new string[] { "SamplesRCL.wasm" }),
+				args.CancellationToken);
+		}
+	}
+
+	private async Task AddAssembliesAsync(Func<Task<IEnumerable<Assembly>>> loadAssemblies, CancellationToken cancellationToken)
+	{
+		cancellationToken.ThrowIfCancellationRequested();
+		var assemblies = await loadAssemblies().WaitAsync(cancellationToken);
+		cancellationToken.ThrowIfCancellationRequested();
+		foreach (var assembly in assemblies)
+		{
+			if (!additionalAssemblies.Contains(assembly))
+				additionalAssemblies.Add(assembly);
 		}
 	}
 }

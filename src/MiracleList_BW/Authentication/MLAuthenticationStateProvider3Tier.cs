@@ -66,9 +66,8 @@ public class MLAuthenticationStateProvider3Tier : AuthenticationStateProvider, I
  /// <summary>
  /// Login to be called by Razor Component Login.razor
  /// </summary>
- public  async Task <LoginInfo> LogIn(string username, string password, string backendKey)
+ public async Task<LoginInfo> LogIn(string username, string password, string backendKey)
  {
-
   var backend = AppState.GetBackendByKey(backendKey);
 
   var l = new LoginInfo() { Username = username, Password = password, ClientID = AppState.ClientID ?? "" };
@@ -91,7 +90,6 @@ public class MLAuthenticationStateProvider3Tier : AuthenticationStateProvider, I
   }
   catch (Exception ex)
   {
-
    blazorUtil.Log($"{nameof(LogIn)}: Login Error: {ex}!");
    SetCurrentUser(new LoginInfo
    {
@@ -133,7 +131,7 @@ public class MLAuthenticationStateProvider3Tier : AuthenticationStateProvider, I
  /// Called by Blazor infrastructure if AuthenticationState is unknown
  /// </summary>
  /// <returns>AuthenticationState</returns>
- public override  async Task <AuthenticationState> GetAuthenticationStateAsync()
+ public override async Task<AuthenticationState> GetAuthenticationStateAsync()
  {
   if (CurrentLoginInfo == null)
   {
@@ -230,7 +228,7 @@ public class MLAuthenticationStateProvider3Tier : AuthenticationStateProvider, I
   throw new NotImplementedException();
  }
 
- public  async Task <BackendState> CheckBackend(string address)
+ public async Task<BackendState> CheckBackend(string address)
  {
 
   BackendState result = new BackendState();

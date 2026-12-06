@@ -27,7 +27,7 @@ namespace ITVisions.Blazor
   public string LogPrefix { get; set; } = "BLAZOR: ";
   public bool LogFailOnError { get; set; } = false;
 
-  public async Task Log(string s, params object[] objects)
+  public async void Log(string s, params object[] objects)
   {
    if (objects.Length > 0)
    {

@@ -1,4 +1,5 @@
-﻿using System.Security.Claims;
+﻿using System;
+using System.Security.Claims;
 using System.Text.Encodings.Web;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authentication;
@@ -11,8 +12,8 @@ using MiracleList;
 namespace Web;
 
 /// <summary>
-/// Notwendig für Blazor Static SSR
-/// Aufruf in Program.cs: services.AddAuthentication().AddScheme<MLAuthSchemeOptions, MLAuthSchemeHandler>("ML", opts => { });
+/// Notwendig für Blazor Static SSR. Die Anwendung muss eine Tokenprüfung
+/// über MLAuthSchemeOptions.ValidateToken konfigurieren.
 /// </summary>
 public class MLAuthSchemeHandler : AuthenticationHandler<MLAuthSchemeOptions>
 {
@@ -36,7 +37,15 @@ public class MLAuthSchemeHandler : AuthenticationHandler<MLAuthSchemeOptions>
   {
    return AuthenticateResult.Fail("No Access");
   }
-  // TODO: Token prüfen
+  if (Options.ValidateToken == null)
+  {
+   Logger.LogWarning("No token validator is configured for authentication scheme {Scheme}", Scheme.Name);
+   return AuthenticateResult.Fail("Token validation is not configured");
+  }
+  if (!Options.ValidateToken(token))
+  {
+   return AuthenticateResult.Fail("Invalid token");
+  }
 
   var claims = new[] { new Claim(ClaimTypes.Name, token) };
   var principal = new ClaimsPrincipal(new ClaimsIdentity(claims, "ML"));
@@ -47,4 +56,5 @@ public class MLAuthSchemeHandler : AuthenticationHandler<MLAuthSchemeOptions>
 
 public class MLAuthSchemeOptions : AuthenticationSchemeOptions
 {
+ public Func<string, bool>? ValidateToken { get; set; }
 }

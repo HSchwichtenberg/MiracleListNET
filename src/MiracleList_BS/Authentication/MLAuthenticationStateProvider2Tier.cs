@@ -195,9 +195,7 @@ public class MLAuthenticationStateProvider2Tier : AuthenticationStateProvider, I
 
  public async Task<BackendState> CheckBackend(string address)
  {
-
   BackendState result = new BackendState();
-
   try
   {
    var connection = new SqlConnection(address);

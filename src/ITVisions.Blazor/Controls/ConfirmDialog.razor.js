@@ -10,13 +10,16 @@ export function confirmBootstrap(dotnetObj, callbackMethodName, id, text, log = 
   $("#confirmModal").modal('hide');
   dotnetObj.invokeMethodAsync(callbackMethodName, id, true);
   $("#confirmModalText-btn-yes").off();
+  $("#confirmModalText-btn-no").off();
  });
  // Binde Ereignis für Schaltfläche 2 ("No")
  $("#confirmModalText-btn-no").on("click", function () {
   if (log) console.log("#confirmModalText-btn-no", id);
   $("#confirmModal").modal('hide');
   dotnetObj.invokeMethodAsync(callbackMethodName, id, false);
+  $("#confirmModalText-btn-yes").off();
   $("#confirmModalText-btn-no").off();
+
  });
  // Zeige Dialog
  //console.log("Zeige Dialog...");

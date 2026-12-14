@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Threading.Tasks;
 using BL;
 using DA;
+using ITVisions;
 using ITVisions.Blazor;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -98,7 +99,7 @@ public class MLAuthenticationStateProvider2Tier : AuthenticationStateProvider, I
   }
   catch (Exception ex)
   {
-   return new LoginInfo() { Message = ex.Message };
+   return new LoginInfo() { Message = ex.GetFullMessage() };
   }
  }
 

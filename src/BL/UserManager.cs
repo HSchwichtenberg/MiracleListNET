@@ -45,6 +45,10 @@ public class UserManager : EntityManagerBase<Context, User>
   return (new BL.UserManager(token).CurrentUser != null);
  }
 
+ public UserManager(Guid token, bool CreateIfNotExists = false, bool PasswordReset = false, IEnv env = null) : this(token.ToString(), CreateIfNotExists, PasswordReset, env)
+ {
+ }
+
  /// <summary>
  /// Create an instance of the class with user tokens. Saves last use in User.LastActivity.
  /// Statefull object with Current User in CurrentUser!

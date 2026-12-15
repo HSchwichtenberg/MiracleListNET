@@ -1,0 +1,89 @@
+.itv-cbdd {
+ position: relative;
+ display: inline-block;
+}
+
+.itv-cbdd-toggle {
+ max-width: 22rem;
+ text-align: left;
+ white-space: nowrap;
+ overflow: hidden;
+ text-overflow: ellipsis;
+}
+
+.itv-cbdd-toggle.itv-cbdd-fixed {
+ width: 100%;
+ max-width: none;
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+}
+
+ .itv-cbdd-toggle.itv-cbdd-fixed .itv-cbdd-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+ }
+
+.itv-cbdd-text {
+ display: inline-block;
+ max-width: 19rem;
+ overflow: hidden;
+ text-overflow: ellipsis;
+ vertical-align: bottom;
+}
+
+.itv-cbdd-backdrop {
+ position: fixed;
+ inset: 0;
+ z-index: 1040;
+ background: transparent;
+}
+
+.itv-cbdd-menu {
+ position: absolute;
+ top: 100%;
+ left: 0;
+ z-index: 1041;
+ min-width: 100%;
+ max-height: 20rem;
+ overflow-y: auto;
+ margin-top: 2px;
+ padding: .25rem 0;
+ background-color: #fff;
+ border: 1px solid rgba(0, 0, 0, .15);
+ border-radius: .25rem;
+ box-shadow: 0 .25rem .5rem rgba(0, 0, 0, .15);
+}
+
+.itv-cbdd-item {
+ display: flex;
+ align-items: center;
+ /* Linksbündig, auch innerhalb von Bootstrap 4 .form-inline (dort label { justify-content: center }) */
+ justify-content: flex-start;
+ text-align: left;
+ width: 100%;
+ gap: .5rem;
+ margin: 0;
+ padding: .25rem .75rem;
+ white-space: nowrap;
+ cursor: pointer;
+ font-weight: normal;
+}
+
+ .itv-cbdd-item:hover {
+  background-color: #f1f3f5;
+ }
+
+.itv-cbdd-empty {
+ padding: .25rem .75rem;
+ color: #6c757d;
+}
+
+.itv-cbdd-clear {
+ display: block;
+ width: 100%;
+ text-align: left;
+ padding: .25rem .75rem;
+ border-top: 1px solid rgba(0, 0, 0, .1);
+}

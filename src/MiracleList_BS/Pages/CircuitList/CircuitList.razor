@@ -47,12 +47,23 @@ else
  const int UpdateIntervallSekunden = 1;
  public string StateFilter { get; set; } = "";
 
- protected override void OnInitialized()
+ protected override void OnAfterRender(bool firstRender)
  {
+  // Timer erst starten, wenn die Komponente interaktiv ist: beim Prerendering ist kein JS-Interop möglich
+  if (!firstRender) return;
   timer = new System.Threading.Timer(async _ =>
   {
-   await CalcLatency();
-   await InvokeAsync(StateHasChanged);
+   // Ausnahmen im async-void-Timer-Callback würden den ganzen Prozess beenden, daher hier abfangen
+   try
+   {
+    await CalcLatency();
+    await InvokeAsync(StateHasChanged);
+   }
+   catch (Exception ex) when (ex is JSDisconnectedException or ObjectDisposedException or TaskCanceledException or InvalidOperationException)
+   {
+    // Circuit getrennt oder Komponente bereits entsorgt: Messung beenden
+    timer?.Dispose();
+   }
   }, null, 0, UpdateIntervallSekunden * 1000);
  }
 

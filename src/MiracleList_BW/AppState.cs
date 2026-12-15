@@ -36,7 +36,6 @@ public class AppState : IAppState
 
  public AppState(IConfiguration configuration, IWebAssemblyHostEnvironment host)
  {
-
   this.configuration = configuration;
   this.host = host;
 

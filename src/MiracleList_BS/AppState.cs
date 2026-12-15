@@ -73,11 +73,9 @@ public class AppState : IAppState
   try
   {
    signalRHubURL = this.NavigationManager?.ToAbsoluteUri("/MLHub")?.ToString();
-
   }
   catch (Exception)
   {
-
   }
 
   try
@@ -112,7 +110,6 @@ public class AppState : IAppState
   }
 
  }
-
  public SortedDictionary<string, string> GetBackendSet(bool includeLocalhost = false)
  {
   return this.ConnectionStrings;

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 144 144" width="144" height="144">
+ <!-- Mittlerer Ring: dünner Grundring und 4 farbige Bögen (Umfang r=62: 389,56) -->
+ <circle cx="72" cy="72" r="62" fill="none" stroke="#dfe6e9" stroke-width="3"/>
+ <g fill="none" stroke-width="9" stroke-linecap="round" stroke-dasharray="70 319.56">
+  <circle cx="72" cy="72" r="62" stroke="#3498db" transform="rotate(0 72 72)"/>
+  <circle cx="72" cy="72" r="62" stroke="#2ecc71" transform="rotate(90 72 72)"/>
+  <circle cx="72" cy="72" r="62" stroke="#f1c40f" transform="rotate(180 72 72)"/>
+  <circle cx="72" cy="72" r="62" stroke="#e74c3c" transform="rotate(270 72 72)"/>
+ </g>
+</svg>

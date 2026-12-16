@@ -1,74 +1,63 @@
-﻿.container {
- height: 50%;
- width: auto;
-}
-
+/* Drei ineinander liegende, unterschiedlich schnell rotierende Ringe */
 .circle * {
  height: 200px;
  width: 200px;
  overflow: hidden;
- background-image: url(https://hack.lenotta.com/wp-content/uploads/2014/07/outerRing.svg);
+ /* Pfade relativ zum Bundle unter _content/ITVisions.Blazor/ */
+ background-image: url(img/ProgressColorful/outerRing.svg);
  background-size: 100% auto;
  background-position: center;
  background-repeat: no-repeat;
  margin: auto;
 }
 
+/* OnTop="true": fixiert in der Mitte des Browserfensters über allen anderen Elementen */
+.circle.ontop {
+ position: fixed;
+ top: 50%;
+ left: 50%;
+ transform: translate(-50%, -50%);
+ z-index: 999999;
+}
+
+.circle.ontop * {
+ margin: 0;
+}
+
 .circle .inner {
  background-size: 80px 80px;
  border-radius: 50%;
- background-image: url(https://hack.lenotta.com/wp-content/uploads/2014/07/circleFull.svg);
- -webkit-animation: cw 1.5s infinite;
+ background-image: url(img/ProgressColorful/circleFull.svg);
  animation: cw 1.5s infinite;
 }
 
 .circle .middle {
  background-size: 144px 144px;
- background-image: url(https://hack.lenotta.com/wp-content/uploads/2014/07/ring.svg);
- -webkit-animation: ccw 3s linear infinite;
+ background-image: url(img/ProgressColorful/ring.svg);
  animation: cw 3s linear infinite;
 }
 
 .circle .outer {
- -webkit-animation: cw 6s linear infinite;
  animation: cw 6s linear infinite;
 }
 
-@@-webkit-keyframes cw {
- 0% {
-  -webkit-transform: rotate(0deg);
- }
-
- 100% {
-  -webkit-transform: rotate(360deg);
- }
+.caption {
+ text-align: center;
 }
-/* Standard syntax */
-@@keyframes cw {
+
+@keyframes cw {
  0% {
   transform: rotate(0deg);
  }
-
  100% {
   transform: rotate(360deg);
  }
 }
 
-@@-webkit-keyframes ccw {
- 0% {
-  -webkit-transform: rotate(0deg);
- }
-
- 100% {
-  -webkit-transform: rotate(-360deg);
- }
-}
-/* Standard syntax */
-@@keyframes ccw {
+@keyframes ccw {
  0% {
   transform: rotate(0deg);
  }
-
  100% {
   transform: rotate(-360deg);
  }

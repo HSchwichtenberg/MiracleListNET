@@ -72,12 +72,20 @@ public class AppState : IAppState
 
   try
   {
-   signalRHubURL = this.NavigationManager?.ToAbsoluteUri("/MLHub")?.ToString();
+   string HubServer = configuration["MLHubServer"];
+   if (HubServer.IsNullOrEmpty())
+   {
+    // integrierter SignalR Hub im Blazor Server-Projekt
+    signalRHubURL = NavigationManager?.ToAbsoluteUri("/MLHub")?.ToString();
+   }
+   else
+   {
+    signalRHubURL = new Uri(new Uri(HubServer), "MLHubV3").ToString();
+   }
 
   }
   catch (Exception)
   {
-
   }
 
   try
@@ -112,7 +120,6 @@ public class AppState : IAppState
   }
 
  }
-
  public SortedDictionary<string, string> GetBackendSet(bool includeLocalhost = false)
  {
   return this.ConnectionStrings;

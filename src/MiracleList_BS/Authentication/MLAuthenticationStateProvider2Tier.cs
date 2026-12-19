@@ -3,6 +3,7 @@ using System.Security.Claims;
 using System.Threading.Tasks;
 using BL;
 using DA;
+using ITVisions;
 using ITVisions.Blazor;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
@@ -55,7 +56,7 @@ public class MLAuthenticationStateProvider2Tier : AuthenticationStateProvider, I
  private void SetCurrentUser(BO.User current)
  {
   this.currentUser = current;
-  AppState.Token = current != null ? current.UserID.ToString() : "";
+  AppState.Token = current != null ? current.Token.ToString() : "";
   AppState.Username = current != null ? current.UserName : "";
  }
 
@@ -75,7 +76,6 @@ public class MLAuthenticationStateProvider2Tier : AuthenticationStateProvider, I
    {
     um.InitDefaultTasks();
     // Store user token in local Storage
-
     try
     {
      await localStorage.SetItemAsync(TokenStorageKey, currentUser.Token);
@@ -98,7 +98,7 @@ public class MLAuthenticationStateProvider2Tier : AuthenticationStateProvider, I
   }
   catch (Exception ex)
   {
-   return new LoginInfo() { Message = ex.Message };
+   return new LoginInfo() { Message = ex.GetFullMessage() };
   }
  }
 

@@ -329,7 +329,8 @@ public partial class Main : IAsyncDisposable
   // UI Update
   this.newTaskTitle = "";
   this.taskFilter = TaskFilter.Alle;
-  await ShowTaskSet(this.category);
+  this.taskSet.Add(t);
+  this.category.TaskSet.Add(t);
 
   // SignalR
   await SendTaskListUpdate();

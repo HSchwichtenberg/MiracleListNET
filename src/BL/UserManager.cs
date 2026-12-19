@@ -45,6 +45,10 @@ public class UserManager : EntityManagerBase<Context, User>
   return (new BL.UserManager(token).CurrentUser != null);
  }
 
+ public UserManager(Guid token, bool CreateIfNotExists = false, bool PasswordReset = false, IEnv env = null) : this(token.ToString(), CreateIfNotExists, PasswordReset, env)
+ {
+ }
+
  /// <summary>
  /// Create an instance of the class with user tokens. Saves last use in User.LastActivity.
  /// Statefull object with Current User in CurrentUser!
@@ -175,7 +179,7 @@ public class UserManager : EntityManagerBase<Context, User>
 
   try
   {
-   var uq = ctx.UserSet.Where(x => x.UserName.ToLower() == name.ToLower() && x.Deactivated == null);
+   var uq = ctx.UserSet.Where(x => x.UserName != null && x.UserName.ToLower() == name.ToLower() && x.Deactivated == null);
 
    u = uq.SingleOrDefault();
   }
@@ -210,7 +214,7 @@ public class UserManager : EntityManagerBase<Context, User>
   { // there is no user with this name -> create him/her!
    u = new User();
    u.UserName = name;
-
+   u.UserGUID = Guid.CreateVersion7();
    // Create password hash with salt
    var hashObj = ITVisions.Security.Hashing.HashPassword(password);
    u.PasswordHash = hashObj.HashedText;

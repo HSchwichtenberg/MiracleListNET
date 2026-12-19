@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
+ <!-- Äußerer Ring: 8 farbige Segmente (Umfang r=90: 565,49) -->
+ <g fill="none" stroke-width="10" stroke-linecap="round" stroke-dasharray="52 513.49">
+  <circle cx="100" cy="100" r="90" stroke="#e74c3c" transform="rotate(0 100 100)"/>
+  <circle cx="100" cy="100" r="90" stroke="#e67e22" transform="rotate(45 100 100)"/>
+  <circle cx="100" cy="100" r="90" stroke="#f1c40f" transform="rotate(90 100 100)"/>
+  <circle cx="100" cy="100" r="90" stroke="#2ecc71" transform="rotate(135 100 100)"/>
+  <circle cx="100" cy="100" r="90" stroke="#1abc9c" transform="rotate(180 100 100)"/>
+  <circle cx="100" cy="100" r="90" stroke="#3498db" transform="rotate(225 100 100)"/>
+  <circle cx="100" cy="100" r="90" stroke="#9b59b6" transform="rotate(270 100 100)"/>
+  <circle cx="100" cy="100" r="90" stroke="#e84393" transform="rotate(315 100 100)"/>
+ </g>
+</svg>

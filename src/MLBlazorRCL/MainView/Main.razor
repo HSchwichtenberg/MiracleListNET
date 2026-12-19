@@ -33,7 +33,7 @@
       @c.Name
 
       <span id="Remove" style="float:right;" class="close" title="Remove Category #@c.CategoryID" @onclick="() => RemoveCategory(c)">x</span>
-      <span class="badge badge-info" title="@c.TaskSet?.Count Aufgaben" style="margin-right:10px">@c.TaskSet?.Count</span>
+      <span class="badge badge-info" title="@(c.TaskSet?.Count ?? 0) Aufgaben" style="margin-right:10px">@(c.TaskSet?.Count ?? 0)</span>
      </li>
     }
 

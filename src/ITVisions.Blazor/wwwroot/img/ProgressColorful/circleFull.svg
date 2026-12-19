@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80">
+ <!-- Innerer Kreis: 6 farbige Tortenstücke, damit die Drehung sichtbar ist -->
+ <path d="M40 40 L80 40 A40 40 0 0 1 60 74.641 Z" fill="#e74c3c"/>
+ <path d="M40 40 L60 74.641 A40 40 0 0 1 20 74.641 Z" fill="#f1c40f"/>
+ <path d="M40 40 L20 74.641 A40 40 0 0 1 0 40 Z" fill="#2ecc71"/>
+ <path d="M40 40 L0 40 A40 40 0 0 1 20 5.359 Z" fill="#1abc9c"/>
+ <path d="M40 40 L20 5.359 A40 40 0 0 1 60 5.359 Z" fill="#3498db"/>
+ <path d="M40 40 L60 5.359 A40 40 0 0 1 80 40 Z" fill="#9b59b6"/>
+ <circle cx="40" cy="40" r="12" fill="#ffffff"/>
+</svg>

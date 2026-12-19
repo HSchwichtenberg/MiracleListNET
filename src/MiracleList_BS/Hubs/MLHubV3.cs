@@ -14,45 +14,45 @@ namespace MiracleList_Backend.Hubs
  public class MLHubV3 : Hub<IMLHubV3>
  {
   /// <summary>
-  /// Die UserID ist eigentliche eine Zahl. Zur Kompatibilität mit dem 3-Tier-Ansatz, wo ein Token (Text) verwendet wird, wird hier auch die UserID per Text übermittelt
+  /// Die token ist eigentliche eine Zahl. Zur Kompatibilität mit dem 3-Tier-Ansatz, wo ein Token (Text) verwendet wird, wird hier auch die token per Text übermittelt
   /// </summary>
-  /// <param name="userID"></param>
-  private void CheckUserID(string userID)
+  /// <param name="token"></param>
+  private void Checktoken(string token)
   {
-   int userIDInt = 0;
-   if (!Int32.TryParse(userID, out userIDInt)) throw new ApplicationException("Wrong userID format");
-   var u = new BL.UserManager(Int32.Parse(userID)).CurrentUser;
+   Guid tokenGuid = Guid.Empty;
+   if (!Guid.TryParse(token, out tokenGuid)) throw new ApplicationException("Wrong token format");
+   var u = new BL.UserManager(tokenGuid.ToString()).CurrentUser;
    if (u == null) throw new ApplicationException("Unknown user ID");
   }
 
   //[HubMethodName("Register")] -> nur, wenn Name der Nachricht anders als Methodennamen sein soll
-  public async Task Register(string userID)
+  public async Task Register(string token)
   {
-   CheckUserID(userID);
+   Checktoken(token);
 
    // Alle Clients (== Browser) eines Benutzers bilden eine Gruppe (anhand des Token)
-   await base.Groups.AddToGroupAsync(Context.ConnectionId, userID);
+   await base.Groups.AddToGroupAsync(Context.ConnectionId, token);
   }
 
-  public async Task CategoryListUpdate(string userID)
+  public async Task CategoryListUpdate(string token)
   {
-   CheckUserID(userID);
+   Checktoken(token);
 
    // Protokollierung
-   new BL.LogManager().Log(BO.Event.Call, BO.Severity.Information, "User=" + userID, nameof(CategoryListUpdate));
+   new BL.LogManager().Log(BO.Event.Call, BO.Severity.Information, "User=" + token, nameof(CategoryListUpdate));
    // Sende Benachrichtigung an die ganze Gruppe, außer der aktuellen Verbindung!
-   await Clients.OthersInGroup(userID).CategoryListUpdate(Context.ConnectionId);
+   await Clients.OthersInGroup(token).CategoryListUpdate(Context.ConnectionId);
   }
 
-  public async Task TaskListUpdate(string userID, BO.Category category)
+  public async Task TaskListUpdate(string token, BO.Category category)
   {
    if (category == null) return;
-   CheckUserID(userID);
+   Checktoken(token);
 
    // Protokollierung
-   new BL.LogManager().Log(BO.Event.Call, BO.Severity.Information, "User=" + userID + "Category=" + category.CategoryID, nameof(TaskListUpdate));
+   new BL.LogManager().Log(BO.Event.Call, BO.Severity.Information, "User=" + token + "Category=" + category.CategoryID, nameof(TaskListUpdate));
    // Sende Benachrichtigung an die ganze Gruppe, außer der aktuellen Verbindung!
-   await Clients.OthersInGroup(userID).TaskListUpdate(Context.ConnectionId, category);
+   await Clients.OthersInGroup(token).TaskListUpdate(Context.ConnectionId, category);
   }
 
   /// <summary>

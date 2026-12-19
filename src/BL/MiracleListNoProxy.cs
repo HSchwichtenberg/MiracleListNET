@@ -17,9 +17,21 @@ public class MiracleListNoProxy : MiracleList.IMiracleListProxy
   throw new NotImplementedException();
  }
 
+ /// <summary>
+ /// Hier ist wahlweise erlaubt, die UserID (int) oder das UserGUID (Guid) als Token zu verwenden.
+ /// </summary>
+ private static int GetUserId(string token)
+ {
+  if (!Guid.TryParse(token, out _)) return Int32.Parse(token);
+
+  var user = new UserManager(token).CurrentUser;
+  if (user == null) throw new UnauthorizedAccessException("Invalid or expired authentication token.");
+  return user.UserID;
+ }
+
  public Task<List<Category>> CategorySetAsync(string mL_AuthToken)
  {
-  var bl = new CategoryManager(Int32.Parse(mL_AuthToken));
+  var bl = new CategoryManager(GetUserId(mL_AuthToken));
   var r = bl.GetCategorySet(true);
   return System.Threading.Tasks.Task.FromResult(r);
  }
@@ -31,42 +43,42 @@ public class MiracleListNoProxy : MiracleList.IMiracleListProxy
 
  public Task<BO.Task> ChangeTaskAsync(BO.Task t, string mL_AuthToken)
  {
-  var bl = new TaskManager(Int32.Parse(mL_AuthToken));
+  var bl = new TaskManager(GetUserId(mL_AuthToken));
   var r = bl.ChangeTask(t);
   return System.Threading.Tasks.Task.FromResult(r);
  }
 
  public Task<BO.Task> ChangeTaskDoneAsync(int? id, bool? done, string mL_AuthToken)
  {
-  var bl = new TaskManager(Int32.Parse(mL_AuthToken));
+  var bl = new TaskManager(GetUserId(mL_AuthToken));
   var r = bl.ChangeTaskDone(id.GetValueOrDefault(), done.GetValueOrDefault());
   return System.Threading.Tasks.Task.FromResult(r);
  }
 
  public Task<Category> CreateCategoryAsync(string name, string mL_AuthToken)
  {
-  var bl = new CategoryManager(Int32.Parse(mL_AuthToken));
+  var bl = new CategoryManager(GetUserId(mL_AuthToken));
   var r = bl.CreateCategory(name);
   return System.Threading.Tasks.Task.FromResult(r);
  }
 
  public Task<BO.Task> CreateTaskAsync(BO.Task t, string mL_AuthToken)
  {
-  var bl = new TaskManager(Int32.Parse(mL_AuthToken));
+  var bl = new TaskManager(GetUserId(mL_AuthToken));
   var r = bl.CreateTask(t);
   return System.Threading.Tasks.Task.FromResult(r);
  }
 
  public System.Threading.Tasks.Task DeleteCategoryAsync(int id, string mL_AuthToken)
  {
-  var bl = new CategoryManager(Int32.Parse(mL_AuthToken));
+  var bl = new CategoryManager(GetUserId(mL_AuthToken));
   bl.RemoveCategory(id);
   return System.Threading.Tasks.Task.FromResult(0);
  }
 
  public System.Threading.Tasks.Task DeleteTaskAsync(int id, string mL_AuthToken)
  {
-  var bl = new TaskManager(Int32.Parse(mL_AuthToken));
+  var bl = new TaskManager(GetUserId(mL_AuthToken));
   bl.RemoveTask(id);
   return System.Threading.Tasks.Task.FromResult(0);
  }
@@ -95,20 +107,20 @@ public class MiracleListNoProxy : MiracleList.IMiracleListProxy
 
  public Task<List<Category>> SearchAsync(string text, string mL_AuthToken)
  {
-  var bl = new TaskManager(Int32.Parse(mL_AuthToken));
+  var bl = new TaskManager(GetUserId(mL_AuthToken));
   return System.Threading.Tasks.Task.FromResult(bl.Search(text));
  }
 
  public Task<BO.Task> TaskAsync(int id, string mL_AuthToken)
  {
-  var bl = new TaskManager(Int32.Parse(mL_AuthToken));
+  var bl = new TaskManager(GetUserId(mL_AuthToken));
   var r = bl.GetTask(id);
   return System.Threading.Tasks.Task.FromResult(r);
  }
 
  public Task<List<BO.Task>> TaskSetAsync(int id, string mL_AuthToken)
  {
-  return System.Threading.Tasks.Task.FromResult(new TaskManager(Int32.Parse(mL_AuthToken)).GetTaskSet(id));
+  return System.Threading.Tasks.Task.FromResult(new TaskManager(GetUserId(mL_AuthToken)).GetTaskSet(id));
  }
 
  public Task<string> VersionAsync()

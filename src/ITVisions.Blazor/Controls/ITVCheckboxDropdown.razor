@@ -1,0 +1,31 @@
+@* Drop-Down-Steuerelement mit Checkboxen zur Mehrfachauswahl (z.B. für Filter) *@
+<div class="itv-cbdd @CssClass" style="@(String.IsNullOrEmpty(Width) ? null : $"width:{Width}")" @onkeydown="OnKeyDown">
+ <button type="button" class="btn btn-outline-secondary dropdown-toggle itv-cbdd-toggle @(String.IsNullOrEmpty(Width) ? "" : "itv-cbdd-fixed")" title="@DisplayText" aria-haspopup="true" aria-expanded="@(IsOpen ? "true" : "false")" aria-label="@AriaLabel" data-cooltipz-dir="bottom" @onclick="Toggle">
+  <span class="itv-cbdd-text">@DisplayText</span>
+ </button>
+ @if (IsOpen)
+ {
+  <div class="itv-cbdd-backdrop" @onclick="Close"></div>
+  <div class="itv-cbdd-menu" role="listbox" aria-multiselectable="true">
+   @if (Items == null || Items.Count == 0)
+   {
+    <div class="itv-cbdd-empty">@EmptyText</div>
+   }
+   else
+   {
+    @foreach (var item in Items)
+    {
+     var current = item;
+     <label class="itv-cbdd-item">
+      <input type="checkbox" checked="@IsSelected(current)" aria-label="@($"{current} auswählen")" data-cooltipz-dir="bottom" @onchange="e => ToggleItem(current, (bool)e.Value!)" />
+      <span>@current</span>
+     </label>
+    }
+    @if (ShowClearAll && SelectedItems.Count > 0)
+    {
+     <button type="button" class="btn btn-link btn-sm itv-cbdd-clear" aria-label="Auswahl aufheben" data-cooltipz-dir="bottom" @onclick="ClearAll">Auswahl aufheben</button>
+    }
+   }
+  </div>
+ }
+</div>

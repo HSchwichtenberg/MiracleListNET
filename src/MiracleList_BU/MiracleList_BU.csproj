@@ -24,6 +24,7 @@
  </ItemGroup>
  <ItemGroup>
    <Folder Include="Authentication\" />
+   <Folder Include="Properties\PublishProfiles\" />
    <Folder Include="wwwroot\" />
  </ItemGroup>
 

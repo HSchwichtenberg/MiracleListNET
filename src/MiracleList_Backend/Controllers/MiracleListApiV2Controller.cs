@@ -21,8 +21,8 @@ namespace MiracleList.Controllers;
 /// <summary>
 /// Zweite API-Version
 /// </summary>
-[ApiExplorerSettings(GroupName = "v2")]
 [Route("v2")]
+[ApiExplorerSettings(GroupName = "v2")]
 public class MiracleListApiV2Controller : Controller
 {
  private TelemetryConfiguration telemetryConfiguration;

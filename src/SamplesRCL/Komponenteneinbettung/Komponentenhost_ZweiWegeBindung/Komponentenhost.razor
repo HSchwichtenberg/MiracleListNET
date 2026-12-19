@@ -1,4 +1,7 @@
 ﻿@page "/Samples/Komponentenhost_ZweiWegeBindung"
+
+@* https://localhost:5001/Samples/Komponentenhost_ZweiWegeBindung *@
+
 @using ITVisions.Blazor
 @inject BlazorUtil Util
 <h3>Komponentenhost</h3>
@@ -28,6 +31,8 @@
 }
 
 <Login @bind-UserName="UserName" @bind-Password="Password" OnLogin="Login" />
+
+Eingeben wurde @UserName	und @Password
 
 @code
 {

@@ -6,7 +6,7 @@
         xmlns:web="clr-namespace:BD.Web"
         xmlns:blazor="clr-namespace:Microsoft.AspNetCore.Components.WebView.Wpf;assembly=Microsoft.AspNetCore.Components.WebView.Wpf"
         mc:Ignorable="d"
-        Title="MiracleList Blazor Desktop (WPF)" Height="760" Width="1200">
+        Title="MiracleList Blazor Desktop (WPF)" Height="760" Width="1320">
  <DockPanel>
 
   <!--Statusleiste-->

@@ -48,9 +48,30 @@
         <!--Standardreferenzen für BD-->
         <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Wpf" Version="11.0.*-*" />
         <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.*-*" />
+        <!--Word-Interop (für Export.razor) als NuGet-Paket statt als COMReference, siehe Erläuterung unten-->
+        <!--ExcludeAssets="runtime": DLL nicht ins Ausgabeverzeichnis kopieren, da die Typen eingebettet werden-->
+        <PackageReference Include="Microsoft.Office.Interop.Word" Version="15.0.4797.1004" ExcludeAssets="runtime" />
     </ItemGroup>
 
-    <!--COM-Referenzen für Word-Interop-->
+    <!--Interop-Typen in MiracleList_BD.dll einbetten (wie zuvor bei der COMReference).
+    EmbedInteropTypes direkt an der PackageReference wird von NuGet ignoriert, daher Setzen nach der Paketauflösung.-->
+    <Target Name="EmbedWordInteropTypes" AfterTargets="ResolveLockFileReferences">
+        <ItemGroup>
+            <Reference Condition="'%(Reference.NuGetPackageId)' == 'Microsoft.Office.Interop.Word'">
+                <EmbedInteropTypes>true</EmbedInteropTypes>
+            </Reference>
+        </ItemGroup>
+    </Target>
+
+    <!--Frühere COM-Referenz für Word-Interop, ersetzt durch das NuGet-Paket Microsoft.Office.Interop.Word (siehe oben).
+    Nachteil der COMReference: Beim Build löst der MSBuild-Task "ResolveComReference" die Typbibliothek
+    aus der Windows-Registry auf und erzeugt daraus mit tlbimp die Interop-Assembly. Diesen Task gibt es nur
+    im .NET-Framework-MSBuild von Visual Studio, nicht im MSBuild des .NET SDK (Fehler MSB4803). Folgen:
+    - "dotnet build", "dotnet run" und "dotnet publish" scheitern.
+    - Visual Studio Code (C# Dev Kit) kann das Projekt nicht laden (Design-Time-Build scheitert):
+      keine Anzeige in "C# Project Details", kein vollständiges IntelliSense, kein Start mit F5.
+    - Build-Server/CI-Pipelines benötigen Visual Studio bzw. die Build Tools und ein installiertes Word.
+    Das NuGet-Paket enthält die Interop-Assembly bereits fertig und funktioniert mit jedem MSBuild.
     <ItemGroup>
         <COMReference Include="Microsoft.Office.Interop.Word">
             <WrapperTool>tlbimp</WrapperTool>
@@ -62,6 +83,7 @@
             <EmbedInteropTypes>true</EmbedInteropTypes>
         </COMReference>
     </ItemGroup>
+    -->
 
     <!--Verlinkte Datei aus BS-Projekt: MLAuthenticationStateProvider2Tier-->
     <ItemGroup>

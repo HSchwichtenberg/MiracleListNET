@@ -28,10 +28,10 @@
    <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
    <PrivateAssets>all</PrivateAssets>
   </PackageReference>
-  <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.*-*" />
-  <PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="11.0.*-*" />
-  <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.*-*" />
-		<PackageReference Include="Swashbuckle.AspNetCore" Version="10.0.1" />
+		<PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.*-*" />
+		<PackageReference Include="Microsoft.AspNetCore.SignalR.Protocols.MessagePack" Version="11.0.*-*" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="11.0.*-*" />
+		<PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
  </ItemGroup>
 
 </Project>

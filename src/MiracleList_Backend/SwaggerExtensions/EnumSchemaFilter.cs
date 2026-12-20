@@ -1,9 +1,9 @@
-﻿using Microsoft.OpenApi;
-using Microsoft.OpenApi.Any;
-using Microsoft.OpenApi.Models;
-using Swashbuckle.AspNetCore.SwaggerGen;
-using System;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
+using System.Text.Json.Nodes;
+using Microsoft.OpenApi;
+using Swashbuckle.AspNetCore.SwaggerGen;
 
 namespace MiracleList_Backend.SwaggerExtensions;
 
@@ -15,15 +15,13 @@ namespace MiracleList_Backend.SwaggerExtensions;
 /// </summary>
 public class EnumSchemaFilter : ISchemaFilter
 {
- public void Apply(OpenApiSchema schema, SchemaFilterContext context)
+ public void Apply(IOpenApiSchema schema, SchemaFilterContext context)
  {
-  if (context.Type.IsEnum)
+  if (context.Type.IsEnum && schema is OpenApiSchema concreteSchema)
   {
-   var array = new OpenApiArray();
-   array.AddRange(Enum.GetNames(context.Type).Select(n => new OpenApiString(n)));
-   schema.Extensions.Add("x-enumNames", array);
+   var array = new JsonArray(Enum.GetNames(context.Type).Select(n => JsonValue.Create(n)).ToArray());
+   concreteSchema.Extensions ??= new Dictionary<string, IOpenApiExtension>();
+   concreteSchema.Extensions["x-enumNames"] = new JsonNodeExtension(array);
   }
  }
 }
-
-

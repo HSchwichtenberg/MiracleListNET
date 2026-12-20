@@ -19,7 +19,7 @@
     "MiraclelistWebAPI": {
       "commandName": "Project",
       "launchBrowser": true,
-      "launchUrl": "http://localhost:8889/api/values"
+      "launchUrl": "/"
     }
   }
 }

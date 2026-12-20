@@ -1,5 +1,5 @@
 ﻿
-using Microsoft.OpenApi.Models;
+using Microsoft.OpenApi;
 using Swashbuckle.AspNetCore.Swagger;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using System.Collections.Generic;
@@ -34,14 +34,14 @@ namespace MiracleList.CustomAuthenticationService
    if (!needToken) return; // nichts tun, wenn kein [Autorize]
 
    if (operation.Parameters == null)
-    operation.Parameters = new List<OpenApiParameter>();
+    operation.Parameters = new List<IOpenApiParameter>();
 
    // Hinweis an Swagger, dass diese Methode einen Parameter via HTTP-Header erwartet
    operation.Parameters.Add(new OpenApiParameter()
    {   
     Name = MLTokenAuthenticationHandler.MLTOKENNAME, // "ML-AuthToken"
     In = ParameterLocation.Header,  
-    Schema = new OpenApiSchema() {  Type = "string"},
+    Schema = new OpenApiSchema() {  Type = JsonSchemaType.String},
     Required = true,
     Description = "Access Token",
    });

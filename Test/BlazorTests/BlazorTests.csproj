@@ -10,7 +10,7 @@
 
  <ItemGroup>
   <PackageReference Include="Blazored.LocalStorage" Version="4.*" />
-  <PackageReference Include="bunit" Version="2.9.0" />
+  <PackageReference Include="bunit" Version="2.15.*" />
   <PackageReference Include="JustMock" Version="2026.3.811.528" />
   <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.*-*" />
   <PackageReference Include="Microsoft.NET.Test.Sdk" Version="18.*" />

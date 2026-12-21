@@ -3,6 +3,7 @@ using OpenQA.Selenium;
 using OpenQA.Selenium.Chrome;
 using OpenQA.Selenium.Edge;
 using OpenQA.Selenium.Firefox;
+using OpenQA.Selenium.Support.UI;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -36,6 +37,20 @@ namespace SeleniumTests
   public static int GetTimeoutSec()
   {
    return Int32.Parse(GetConfig("TimeoutSec"));
+  }
+
+  public static void WaitForInteractiveLogin(IWebDriver driver)
+  {
+   var wait = new WebDriverWait(driver, TimeSpan.FromSeconds(GetTimeoutSec()));
+   wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));
+   wait.Until(d =>
+   {
+    var username = d.FindElement(By.Id("username"));
+    var password = d.FindElement(By.Id("password"));
+    var login = d.FindElement(By.Id("login"));
+    return username.Displayed && username.Enabled && password.Displayed && password.Enabled
+     && login.Displayed && login.Enabled;
+   });
   }
 
   public static IWebDriver GetDriver()

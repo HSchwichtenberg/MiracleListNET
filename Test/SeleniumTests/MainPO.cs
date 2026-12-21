@@ -69,8 +69,16 @@ namespace MiracleListClientSeleniumTestsCore
 
   internal void Wait()
   {
-   WebDriverWait wait = new WebDriverWait(b, TimeSpan.FromSeconds(5));
-   wait.Until(d => b.Url.EndsWith("/main"));
+   WebDriverWait wait = new WebDriverWait(b, TimeSpan.FromSeconds(Util.GetTimeoutSec()));
+   wait.Until(d => d.Url.EndsWith("/main") && NewCategory.Displayed && NewCategory.Enabled);
+  }
+
+  internal void WaitForTaskCount(int count, string category)
+  {
+   WebDriverWait wait = new WebDriverWait(b, TimeSpan.FromSeconds(Util.GetTimeoutSec()));
+   wait.IgnoreExceptionTypes(typeof(StaleElementReferenceException));
+   wait.Until(d => d.FindElement(By.Id("taskCount")).Text == count.ToString()
+    && d.FindElement(By.CssSelector("#TaskHeadline i")).Text == category);
   }
  }
 }

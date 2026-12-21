@@ -13,7 +13,7 @@ namespace MiracleListUITests
  [TestClass]
  public class MainScreenTests
  {
-  string anmeldename = "testuser " + DateTime.Now.ToString();
+  string anmeldename = $"selenium_{Guid.NewGuid():N}@test.IT-Visions.de";
   string kennwort = "geheim";
 
 
@@ -52,26 +52,16 @@ namespace MiracleListUITests
     mpo.NewCategory.SendKeys("Testkategorie");
     mpo.NewCategory.SendKeys(Keys.Return);
 
-    WebDriverWait wait2 = new WebDriverWait(b, TimeSpan.FromSeconds(Util.GetTimeoutSec()));
-    wait2.Until(d => mpo.TaskHeadline.Text == "0 Tasks in Testkategorie" || mpo.TaskHeadline.Text == "0 Aufgaben in Testkategorie");
-
-    var headline1 = mpo.TaskHeadline.Text;
-
-    Assert.IsTrue(headline1 == "0 Tasks in Testkategorie" || headline1 == "0 Aufgaben in Testkategorie");
+    mpo.WaitForTaskCount(0, "Testkategorie");
 
     // Aufgabe anlegen
     var taskTitle = "Testaufgabe " + DateTime.Now;
     mpo.NewTask.SendKeys(taskTitle);
     mpo.NewTask.SendKeys(Keys.Return);
 
-    WebDriverWait wait3 = new WebDriverWait(b, TimeSpan.FromSeconds(Util.GetTimeoutSec()));
-    wait3.Until(d => mpo.TaskHeadline != null && mpo.TaskHeadline.Text == "1 Tasks in Testkategorie" || mpo.TaskHeadline.Text == "1 Aufgaben in Testkategorie"); // Chrome ist seit v74 zu schnell!
+    mpo.WaitForTaskCount(1, "Testkategorie");
 
     ((ITakesScreenshot)b).GetScreenshot().SaveAsFile(@"Screenshot_TaskCreateTestPO.png");
-
-    var headline2 = mpo.TaskHeadline.Text;
-
-    Assert.IsTrue(headline2 == "1 Tasks in Testkategorie" || headline2 == "1 Aufgaben in Testkategorie");
 
     var taskElements = mpo.TaskSet.FindElements(By.CssSelector("li"));
     IWebElement task = taskElements[0];
@@ -115,29 +105,17 @@ namespace MiracleListUITests
     mpo.NewCategory.SendKeys("Testkategorie");
     mpo.NewCategory.SendKeys(Keys.Return);
 
-    WebDriverWait wait2 = new WebDriverWait(b, TimeSpan.FromSeconds(Util.GetTimeoutSec()));
-    wait2.Until(d => mpo.TaskHeadline.Text == "0 Tasks in Testkategorie" || mpo.TaskHeadline.Text == "0 Aufgaben in Testkategorie");
-
-    var headline1 = mpo.TaskHeadline.Text;
-
-    Assert.IsTrue(headline1 == "0 Tasks in Testkategorie" || headline1 == "0 Aufgaben in Testkategorie");
+    mpo.WaitForTaskCount(0, "Testkategorie");
 
     // Aufgabe anlegen
     var taskTitle = "Testaufgabe " + DateTime.Now;
     mpo.NewTask.SendKeys(taskTitle);
     mpo.NewTask.SendKeys(Keys.Return);
 
-    System.Threading.Thread.Sleep(2000); // Chrome ist seit v74 zu schnell!
-
-    WebDriverWait wait3 = new WebDriverWait(b, TimeSpan.FromSeconds(Util.GetTimeoutSec()));
-    wait3.Until(d => mpo.TaskHeadline.Text == "1 Tasks in Testkategorie" || mpo.TaskHeadline.Text == "1 Aufgaben in Testkategorie");
+    mpo.WaitForTaskCount(1, "Testkategorie");
 
     ((ITakesScreenshot)b).GetScreenshot().SaveAsFile(@"Screenshot4.png");
     //  ((ITakesScreenshot)b).GetScreenshot().SaveAsFile(@"Screenshot3.png", ScreenshotImageFormat.Png);
-    var headline2 = mpo.TaskHeadline.Text;
-
-    Assert.IsTrue(headline2 == "1 Tasks in Testkategorie" || headline2 == "1 Aufgaben in Testkategorie");
-
     var taskElements = mpo.TaskSet.FindElements(By.CssSelector("li"));
 
     Assert.HasCount(1, taskElements);
@@ -273,11 +251,7 @@ namespace MiracleListUITests
     mpo.NewCategory.SendKeys("Testkategorie");
     mpo.NewCategory.SendKeys(Keys.Return);
 
-    WebDriverWait wait2 = new WebDriverWait(b, TimeSpan.FromSeconds(Util.GetTimeoutSec()));
-    wait2.Until(d => mpo.TaskHeadline.Text == "0 Tasks in Testkategorie" || mpo.TaskHeadline.Text == "0 Aufgaben in Testkategorie");
-
-    var headline1 = mpo.TaskHeadline.Text;
-    Assert.IsTrue(headline1 == "0 Tasks in Testkategorie" || headline1 == "0 Aufgaben in Testkategorie");
+    mpo.WaitForTaskCount(0, "Testkategorie");
 
     // Einige Aufgaben anlegen
     for (int i = 1; i <= AnzAufgaben; i++)
@@ -286,15 +260,10 @@ namespace MiracleListUITests
      mpo.NewTask.SendKeys(taskTitle);
      mpo.NewTask.SendKeys(Keys.Return);
 
-     WebDriverWait wait3 = new WebDriverWait(b, TimeSpan.FromSeconds(Util.GetTimeoutSec()));
-     wait3.Until(d => mpo.TaskHeadline != null && (mpo.TaskHeadline.Text == i + " Tasks in Testkategorie" || mpo.TaskHeadline.Text == i + " Aufgaben in Testkategorie"));
+     mpo.WaitForTaskCount(i, "Testkategorie");
 
      ((ITakesScreenshot)b).GetScreenshot().SaveAsFile($@"Screenshot_Task#{i}.png");
      //  ((ITakesScreenshot)b).GetScreenshot().SaveAsFile(@"Screenshot3.png", ScreenshotImageFormat.Png);
-     var headline2 = mpo.TaskHeadline.Text;
-
-     Assert.IsTrue(headline2 == i + " Tasks in Testkategorie" || headline2 == i + " Aufgaben in Testkategorie");
-
      var taskElements = mpo.TaskSet.FindElements(By.CssSelector("li"));
 
      Assert.HasCount(i, taskElements);

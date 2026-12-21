@@ -14,7 +14,7 @@ namespace MiracleListUITests
   [TestMethod]
   public void LoginSuccessTest()
   {
-   string anmeldename = "testuser " + DateTime.Now.ToString();
+   string anmeldename = $"selenium_{Guid.NewGuid():N}@test.IT-Visions.de";
    string kennwort = "geheim";
 
    string url = Util.GetConfig("URL");
@@ -28,8 +28,8 @@ namespace MiracleListUITests
 
     b.Navigate().GoToUrl(url);
 
-    WebDriverWait wait = new WebDriverWait(b, TimeSpan.FromSeconds(5));
-    wait.Until(d => b.FindElement(By.CssSelector("h2")));
+    WebDriverWait wait = new WebDriverWait(b, TimeSpan.FromSeconds(Util.GetTimeoutSec()));
+    Util.WaitForInteractiveLogin(b);
 
     IWebElement headline = b.FindElement(By.CssSelector("h2")); // start
     Assert.IsTrue(headline.Text == "Benutzeranmeldung" || headline.Text == "User Login");

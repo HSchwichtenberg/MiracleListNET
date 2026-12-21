@@ -16,6 +16,7 @@ namespace MiracleListClientSeleniumTestsCore
    this.driver = driver;
    //PageFactory.InitElements(driver, this); // gibt es noch nicht in .NET Core :-(
    this.driver.Manage().Timeouts().PageLoad = TimeSpan.FromSeconds(Util.GetTimeoutSec());
+   Util.WaitForInteractiveLogin(driver);
 
    // Wäre unnötig mit Pagefactory
    this.Username = driver.FindElement(By.Id("username"));

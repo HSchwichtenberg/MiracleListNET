@@ -82,7 +82,7 @@ https://docs.fontawesome.com/web/setup/host-yourself/webfonts
 Die Entwicklerdokumentation zu den fünf MiracleList-Frontends mit Blazor finden im <a href="https://it-visions.de/blazorbuch">Blazor-Buch von Dr. Holger Schwichtenberg</a>.
 
 <a href="https://it-visions.de/blazorbuch">
- <img src="https://www.IT-Visions.de/Grafik/buecher/BLA100.jpg" alt="drawing" style="width:300px;"/>
+ <img src="https://www.IT-Visions.de/Grafik/buecher/BLA110.jpg" alt="drawing" style="width:300px;"/>
 </a>
 
 <h2>MiracleList-Live-Systeme in der Cloud</h2>

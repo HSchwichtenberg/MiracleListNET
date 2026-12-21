@@ -9,6 +9,7 @@ using Bunit.TestDoubles;
 using ITVisions.Blazor;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Components.Forms;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.Extensions.DependencyInjection;
 using MLBlazorRCL.MainView;
@@ -71,12 +72,13 @@ namespace MiracleListTests
   public void SaveTest()
   {
    BO.Task task = Prepare();
+   bool? wasSaved = null;
 
    // Diese Komponente laden
    var cut = Render<TaskEdit>(
     p => p
      .Add(x => x.Task, task)
-     .Add(x => x.TaskHasChanged, (saved) => { Assert.True(saved); })
+     .Add(x => x.TaskHasChanged, (saved) => { wasSaved = saved; })
     );
 
    Assert.Contains("date", cut.Markup);
@@ -86,6 +88,24 @@ namespace MiracleListTests
    cut.Find("#save").Click();
 
    Assert.Equal(neuerTitle, task.Title);
+   Assert.True(wasSaved);
+  }
+
+  [Fact]
+  public void EditContextIsPreservedForSameTaskAndReplacedForDifferentTask()
+  {
+   BO.Task task = Prepare();
+   var cut = Render<TaskEdit>(p => p.Add(x => x.Task, task));
+   var originalContext = cut.FindComponent<EditForm>().Instance.EditContext;
+
+   cut.Render(p => p.Add(x => x.Task, task));
+   Assert.Same(originalContext, cut.FindComponent<EditForm>().Instance.EditContext);
+
+   var otherTask = new BO.Task { Title = "Other task" };
+   cut.Render(p => p.Add(x => x.Task, otherTask));
+   var newContext = cut.FindComponent<EditForm>().Instance.EditContext;
+   Assert.NotSame(originalContext, newContext);
+   Assert.Same(otherTask, newContext.Model);
   }
 
   [Fact]

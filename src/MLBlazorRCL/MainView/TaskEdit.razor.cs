@@ -32,10 +32,11 @@ namespace MLBlazorRCL.MainView
   }
 
   // wenn Parameter gesetzt wird
-  protected async override void OnParametersSet()
+  protected override void OnParametersSet()
   {
    Util.Log((nameof(OnParametersSet) + ": " + Task.TaskID));
-   editContext = new(Task);
+   if (editContext?.Model != Task)
+    editContext = new(Task);
   }
 
   public async Task OnBeforeInternalNavigation(LocationChangingContext context)

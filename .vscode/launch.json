@@ -1,0 +1,25 @@
+{
+ "version": "0.2.0",
+ "configurations": [
+  {
+   "name": "MiracleList_BD_WPF (Blazor Desktop mit WPF)",
+   "type": "coreclr",
+   "request": "launch",
+   "preLaunchTask": "build MiracleList_BD_WPF",
+   "program": "${workspaceFolder}\\src\\MiracleList_BD_WPF\\bin\\Debug\\net11.0-windows10.0.19041.0\\MiracleList_BD_WPF.exe",
+   "cwd": "${workspaceFolder}\\src\\MiracleList_BD_WPF\\bin\\Debug\\net11.0-windows10.0.19041.0",
+   "console": "internalConsole",
+   "stopAtEntry": false
+  },
+  {
+   "name": "MiracleList_BD_WinForms (Blazor Desktop mit Windows Forms)",
+   "type": "coreclr",
+   "request": "launch",
+   "preLaunchTask": "build MiracleList_BD_WinForms",
+   "program": "${workspaceFolder}\\src\\MiracleList_BD_WinForms\\bin\\Debug\\net11.0-windows10.0.19041.0\\MiracleList_BD_WinForms.exe",
+   "cwd": "${workspaceFolder}\\src\\MiracleList_BD_WinForms\\bin\\Debug\\net11.0-windows10.0.19041.0",
+   "console": "internalConsole",
+   "stopAtEntry": false
+  }
+ ]
+}

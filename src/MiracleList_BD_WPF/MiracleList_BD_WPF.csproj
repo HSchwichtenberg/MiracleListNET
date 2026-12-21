@@ -14,8 +14,12 @@
         <OutputType>WinExe</OutputType>
         <UseWPF>true</UseWPF>
         <IsShippingPackage>false</IsShippingPackage>
-        <RootNamespace>BD</RootNamespace>
-        <StartupObject>BD.Desktop.WPFApp</StartupObject>
+        <!--Namensräume: MiracleList_BD_WPF für WPF-spezifischen Code, MiracleList_BD für den mit MiracleList_BD_WinForms gemeinsamen Code-->
+        <RootNamespace>MiracleList_BD_WPF</RootNamespace>
+        <StartupObject>MiracleList_BD_WPF.Desktop.WPFApp</StartupObject>
+        <!--Gleiche PackageId wie MiracleList_BD_WinForms: Daraus ergibt sich der Name des CSS-Bundles (MiracleList_BD.styles.css),
+        auf das die gemeinsame wwwroot/index.html verweist-->
+        <PackageId>MiracleList_BD</PackageId>
     </PropertyGroup>
 
     <!--Grafiken-->

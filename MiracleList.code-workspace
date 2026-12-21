@@ -1,0 +1,110 @@
+{
+ // VS Code zeigt verlinkte Dateien (<Compile/Content Include="..." Link="...">) weder im Explorer noch in "C# Project Details" an.
+ // Daher zusätzliche Stammordner für die beiden Blazor-Desktop-Projekte:
+ // MiracleList_BD_WinForms verlinkt den gemeinsamen Code (Namensraum MiracleList_BD) aus MiracleList_BD_WPF.
+ "folders": [
+  {
+   "name": "MiracleListNET",
+   "path": "."
+  },
+  {
+   "name": "Blazor Apps Head Projects / WPF + gemeinsamer Code (MiracleList_BD_WPF)",
+   "path": "src/MiracleList_BD_WPF"
+  },
+  {
+   "name": "Blazor Apps Head Projects / Windows Forms (MiracleList_BD_WinForms)",
+   "path": "src/MiracleList_BD_WinForms"
+  },
+  {
+   "name": "Backend / BL",
+   "path": "src/BL"
+  },
+  {
+   "name": "Backend / BO",
+   "path": "src/BO"
+  },
+  {
+   "name": "Backend / DA",
+   "path": "src/DA"
+  },
+  {
+   "name": "Backend / ITVRazorPagesRCL",
+   "path": "src/ITVRazorPagesRCL"
+  },
+  {
+   "name": "Backend / ITVTagHelper",
+   "path": "src/ITVTagHelper"
+  },
+  {
+   "name": "Backend / MiracleList_Backend",
+   "path": "src/MiracleList_Backend"
+  },
+  {
+   "name": "Blazor Apps Head Projects / MiracleList_BM",
+   "path": "src/MiracleList_BM"
+  },
+  {
+   "name": "Blazor Apps Head Projects / MiracleList_BS",
+   "path": "src/MiracleList_BS"
+  },
+  {
+   "name": "Blazor Apps Head Projects / MiracleList_BU.Client",
+   "path": "src/MiracleList_BU.Client"
+  },
+  {
+   "name": "Blazor Apps Head Projects / MiracleList_BU",
+   "path": "src/MiracleList_BU"
+  },
+  {
+   "name": "Blazor Apps Head Projects / MiracleList_BW",
+   "path": "src/MiracleList_BW"
+  },
+  {
+   "name": "Blazor Apps Shared Code / ITVisions.Blazor",
+   "path": "src/ITVisions.Blazor"
+  },
+  {
+   "name": "Blazor Apps Shared Code / MiracleListAPI_Proxy",
+   "path": "src/MiracleListAPI_Proxy"
+  },
+  {
+   "name": "Blazor Apps Shared Code / MiracleList_Interfaces",
+   "path": "src/MiracleList_Interfaces"
+  },
+  {
+   "name": "Blazor Apps Shared Code / MLBlazorRCL",
+   "path": "src/MLBlazorRCL"
+  },
+  {
+   "name": "Blazor Apps Shared Code / SamplesRCL",
+   "path": "src/SamplesRCL"
+  },
+  {
+   "name": "Tests / BlazorTests",
+   "path": "Test/BlazorTests"
+  },
+  {
+   "name": "Tests / PlaywrightTests",
+   "path": "Test/PlaywrightTests"
+  },
+  {
+   "name": "Tests / SeleniumTests",
+   "path": "Test/SeleniumTests"
+  },
+  {
+   "name": "Tests / UnitTests",
+   "path": "test/UnitTests"
+  },
+  {
+   "name": "Tests / WebserviceTests",
+   "path": "Test/WebserviceTests"
+  },
+  {
+   "name": "Tools / EFCTools",
+   "path": "src/EFCTools"
+  }
+ ],
+ "settings": {
+  "dotnet.defaultSolution": "MiracleList.slnx"
+ }
+}

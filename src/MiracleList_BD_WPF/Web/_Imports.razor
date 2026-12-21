@@ -27,8 +27,11 @@
 @inject Microsoft.AspNetCore.Components.NavigationManager navigationManager
 @inject Microsoft.JSInterop.IJSRuntime jsRuntime
 
+@*Gemeinsamer Namensraum der Komponenten für WPF- und Windows-Forms-Projekt (unabhängig vom RootNamespace des Projekts)*@
+@namespace MiracleList_BD.Web
+
 @*Eigene Namensräume*@
-@using BD.Web
+@using MiracleList_BD
 @using MiracleList
 @using MLBlazorRCL
 @using MLBlazorRCL.Layout

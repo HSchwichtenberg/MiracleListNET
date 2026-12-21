@@ -11,17 +11,19 @@
 
   <h2>Technische Daten</h2>
   @*Dies ist ein Steuerelement aus ITVisions.Blazor*@
-  <SystemInfo Assembly="@typeof(Web.App).Assembly"></SystemInfo>
+  <SystemInfo Assembly="@typeof(MiracleList_BD.Web.App).Assembly"></SystemInfo>
   <b>Managed Thread ID: </b>@System.Threading.Thread.CurrentThread.ManagedThreadId
 
   <h2>WebView</h2>
+  @*Rahmenanwendung: WPF oder Windows Forms*@
+  <b>Host-Control: </b>@HybridSharedState.HostControl?.GetType().FullName<br />
 
-  @((MarkupString)HybridSharedState.HostControl.WebView.ToNameValueString(attributeSeparator: "<br><b>", nameValueSeparator: "</b>: "))
- 
+  @((MarkupString)HybridSharedState.WebView?.ToNameValueString(attributeSeparator: "<br><b>", nameValueSeparator: "</b>: "))
+
   <UsedComponents Components='
                   (new SortedDictionary<string, Type>() {
                  {"Entity Framework Core",typeof(Microsoft.EntityFrameworkCore.DbContext)},
-                 {"BlazorWebView",typeof(Microsoft.AspNetCore.Components.WebView.Wpf.BlazorWebView)},
+                 {"BlazorWebView",HybridSharedState.HostControl?.GetType() ?? typeof(object)},
                  {"MessagePack",typeof(MessagePack.MessagePackSerializer)},
 })
 '></UsedComponents>

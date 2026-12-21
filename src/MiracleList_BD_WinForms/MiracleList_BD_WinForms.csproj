@@ -1,0 +1,86 @@
+<!--Projektdatei der MiracleList Blazor Desktop App mit Windows-Forms-Rahmenanwendung-->
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+
+ <!--Hinweis: Versionsnummer+Metadaten für App kommen aus Directory.Build.props-->
+
+ <!--Weitere App-Metadaten -->
+ <PropertyGroup>
+  <Description>Blazor Desktop (Blazor Hybrid) Version of the MiracleList Web Frontend in a Windows Forms host</Description>
+ </PropertyGroup>
+
+ <!--Runtime + Compiler-->
+ <PropertyGroup>
+  <TargetFramework>net11.0-windows10.0.19041.0</TargetFramework>
+  <OutputType>WinExe</OutputType>
+  <UseWindowsForms>true</UseWindowsForms>
+  <IsShippingPackage>false</IsShippingPackage>
+  <!--Namensräume: MiracleList_BD_WinForms für Windows-Forms-spezifischen Code, MiracleList_BD für den mit MiracleList_BD_WPF gemeinsamen Code-->
+  <RootNamespace>MiracleList_BD_WinForms</RootNamespace>
+  <StartupObject>MiracleList_BD_WinForms.Program</StartupObject>
+  <!--Gleiche PackageId wie MiracleList_BD_WPF: Daraus ergibt sich der Name des CSS-Bundles (MiracleList_BD.styles.css),
+  auf das die gemeinsame wwwroot/index.html verweist-->
+  <PackageId>MiracleList_BD</PackageId>
+ </PropertyGroup>
+
+ <!--Grafiken und Konfiguration (gleiche User Secrets wie MiracleList_BD_WPF)-->
+ <PropertyGroup>
+  <ApplicationIcon>..\MiracleList_BD_WPF\Desktop\MiracleList.ico</ApplicationIcon>
+  <UserSecretsId>6f1a0d90-5d1c-470b-bb9a-2864e88e326b</UserSecretsId>
+ </PropertyGroup>
+
+ <!--Projektreferenzen-->
+ <ItemGroup>
+  <ProjectReference Include="..\MiracleList_Interfaces\MiracleList_Interfaces.csproj" />
+  <ProjectReference Include="..\BL\BL.csproj" />
+  <ProjectReference Include="..\BO\BO.csproj" />
+  <ProjectReference Include="..\ITVisions.Blazor\ITVisions.Blazor.csproj" />
+  <ProjectReference Include="..\MLBlazorRCL\MLBlazorRCL.csproj" />
+  <ProjectReference Include="..\SamplesRCL\SamplesRCL.csproj" />
+ </ItemGroup>
+
+ <!--Nuget-Pakete-->
+ <ItemGroup>
+  <!--Standardreferenzen für BD mit Windows Forms-->
+  <PackageReference Include="Microsoft.AspNetCore.Components.WebView.WindowsForms" Version="11.0.*-*" />
+  <PackageReference Include="Microsoft.Extensions.Configuration.UserSecrets" Version="11.0.*-*" />
+  <!--Word-Interop (für Export.razor) als NuGet-Paket statt als COMReference, Erläuterung in MiracleList_BD_WPF.csproj-->
+  <PackageReference Include="Microsoft.Office.Interop.Word" Version="15.0.4797.1004" ExcludeAssets="runtime" />
+ </ItemGroup>
+
+ <!--Interop-Typen in MiracleList_BD_WinForms.dll einbetten (EmbedInteropTypes an der PackageReference wird von NuGet ignoriert)-->
+ <Target Name="EmbedWordInteropTypes" AfterTargets="ResolveLockFileReferences">
+  <ItemGroup>
+   <Reference Condition="'%(Reference.NuGetPackageId)' == 'Microsoft.Office.Interop.Word'">
+    <EmbedInteropTypes>true</EmbedInteropTypes>
+   </Reference>
+  </ItemGroup>
+ </Target>
+
+ <!--Das NuGet-Paket Microsoft.Web.WebView2 referenziert immer auch Microsoft.Web.WebView2.Wpf.dll.
+ Diese wird in Windows Forms nicht benötigt und verursacht Warnung MSB3277 (Konflikt WindowsBase 4.0/5.0)-->
+ <Target Name="RemoveWebView2WpfReference" BeforeTargets="ResolveAssemblyReferences">
+  <ItemGroup>
+   <Reference Remove="@(Reference)" Condition="'%(Filename)' == 'Microsoft.Web.WebView2.Wpf'" />
+  </ItemGroup>
+ </Target>
+
+ <!--Gemeinsamer Code aus MiracleList_BD_WPF (Namensraum MiracleList_BD): verlinkte Dateien statt Kopien-->
+ <ItemGroup>
+  <Compile Include="..\MiracleList_BD_WPF\AppState.cs" Link="AppState.cs" />
+  <Compile Include="..\MiracleList_BD_WPF\BlazorDesktopUtil.cs" Link="BlazorDesktopUtil.cs" />
+  <Compile Include="..\MiracleList_BD_WPF\HybridSharedState.cs" Link="HybridSharedState.cs" />
+  <Compile Include="..\MiracleList_BD_WPF\Imports.cs" Link="Imports.cs" />
+  <Compile Include="..\MiracleList_BD_WPF\WebViewChecker.cs" Link="WebViewChecker.cs" />
+  <Compile Include="..\MiracleList_BD_WPF\Web\**\*.cs" Link="Web\%(RecursiveDir)%(Filename)%(Extension)" />
+  <Content Include="..\MiracleList_BD_WPF\Web\**\*.razor" Link="Web\%(RecursiveDir)%(Filename)%(Extension)" />
+  <None Include="..\MiracleList_BD_WPF\appsettings.json" Link="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+  <None Include="..\MiracleList_BD_WPF\appsettings.Development.json" Link="appsettings.Development.json" CopyToOutputDirectory="PreserveNewest" />
+  <None Include="..\MiracleList_BD_WPF\wwwroot\**" Link="wwwroot\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+ </ItemGroup>
+
+ <!--Verlinkte Datei aus BS-Projekt: MLAuthenticationStateProvider2Tier-->
+ <ItemGroup>
+  <Compile Include="..\MiracleList_BS\Authentication\MLAuthenticationStateProvider2Tier.cs" Link="Web\Authentication\MLAuthenticationStateProvider2Tier.cs" />
+ </ItemGroup>
+
+</Project>

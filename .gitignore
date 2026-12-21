@@ -261,7 +261,7 @@ __pycache__/
 *.pyc
 /src/Miraclelist/Pages/UserStatistics.cshtml
 /src/Miraclelist/Views/Shared/_Layout.cshtml
-/src/MiracleList_BD/MiracleList_BD - Backup.csproj
+/src/MiracleList_BD_WPF/MiracleList_BD_WPF - Backup.csproj
 /src/MLBlazorRCL/MLBlazorRCL - Backup.csproj
 /src/SamplesRCL/SamplesRCL - Backup.csproj
 /src/MiracleList_Backend/Uploads/

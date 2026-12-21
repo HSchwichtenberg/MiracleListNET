@@ -14,7 +14,8 @@
     <Project Path="src/MiracleList_Backend/MiracleList_Backend.csproj" />
   </Folder>
   <Folder Name="/Blazor Apps Head Projects/">
-    <Project Path="src/MiracleList_BD/MiracleList_BD.csproj" />
+    <Project Path="src/MiracleList_BD_WPF/MiracleList_BD_WPF.csproj" />
+    <Project Path="src/MiracleList_BD_WinForms/MiracleList_BD_WinForms.csproj" />
     <Project Path="src/MiracleList_BM/MiracleList_BM.csproj">
       <Platform Solution="Debug|Any CPU" Project="x64" />
       <Build Solution="*|ARM64" Project="false" />

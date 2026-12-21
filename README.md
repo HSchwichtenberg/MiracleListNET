@@ -6,11 +6,12 @@ MiracleList ist eine umfangreiche, sehr realitätsnahe Beispielanwendung, die ei
 
 ## Fünf Blazor-Implementierungen der MiracleList
 
-Es gibt fünf auf ASP.NET Core Blazor basierende Implementierung des MiracleList-Frontends:
+Es gibt sechs auf ASP.NET Core Blazor basierende Implementierung des MiracleList-Frontends:
 *   **MiracleList_BW**: MiracleList mit Blazor WebAssembly Standalone (3-Tier mit Zugriff auf die Daten über WebAPI-basierten Application Server)
 *   **MiracleList_BS**: MiracleList mit Blazor Server (2-Tier mit Direktzugriff auf die Datenbank)
 *   **MiracleList_BU**: MiracleList mit Blazor United im Auto-Modus (Wechsel von Blazor Server zu Blazor WebAssembly) auf Basis der Vorlage "Blazor Web App" (3-Tier mit Zugriff auf die Daten über einen WebAPI-basierten Application Server)
-*   **MiracleList_BD**: MiracleList mit Blazor Desktop in einer WPF-Rahmenanwendung (2-Tier mit Direktzugriff auf die Datenbank)
+*   **MiracleList_BD_WPF**: MiracleList mit Blazor Desktop in einer WPF-Rahmenanwendung (2-Tier mit Direktzugriff auf die Datenbank)
+*   **MiracleList_BD_WinForms**: MiracleList mit Blazor Desktop in einer Windows-Forms-Rahmenanwendung (2-Tier mit Direktzugriff auf die Datenbank; nutzt den Code von MiracleList_BD_WPF mit)
 *   **MiracleList_BM**: MiracleList mit Blazor MAUI (3-Tier mit Zugriff auf die Daten über WebAPI-basierten Application Server)
 
 ![image](https://user-images.githubusercontent.com/3673169/224552620-97f7c195-f365-4b67-80e7-cbf3fd98c34f.png)
@@ -106,7 +107,7 @@ Die Entwicklerdokumentation zu den fünf MiracleList-Frontends mit Blazor finden
 - Package Manager Console: Ausführen: Update-Database
 
 ### Setzen Sie die Verbindungszeichenfolge auf Ihre Datenbank (nur für Self-Hosting des Backends und 2-Tier-Varianten notwendig!)
-- in: MiracleList_BD/appsettings.json
+- in: MiracleList_BD_WPF/appsettings.json (gilt auch für MiracleList_BD_WinForms)
 - in: MiracleList_BS/appsettings.json
 - in: MiracleList_Backend/appsettings.json
 - in: EFC_Tools/appsettings.json

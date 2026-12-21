@@ -1,0 +1,39 @@
+{
+ "version": "2.0.0",
+ "tasks": [
+  {
+   "label": "build MiracleList_BD_WPF",
+   "type": "process",
+   "command": "dotnet",
+   "args": [
+    "build",
+    "${workspaceFolder}\\src\\MiracleList_BD_WPF\\MiracleList_BD_WPF.csproj",
+    "-c",
+    "Debug",
+    "-nologo",
+    "-v:minimal",
+    "-property:GenerateFullPaths=true",
+    "-consoleloggerparameters:NoSummary"
+   ],
+   "group": "build",
+   "problemMatcher": "$msCompile"
+  },
+  {
+   "label": "build MiracleList_BD_WinForms",
+   "type": "process",
+   "command": "dotnet",
+   "args": [
+    "build",
+    "${workspaceFolder}\\src\\MiracleList_BD_WinForms\\MiracleList_BD_WinForms.csproj",
+    "-c",
+    "Debug",
+    "-nologo",
+    "-v:minimal",
+    "-property:GenerateFullPaths=true",
+    "-consoleloggerparameters:NoSummary"
+   ],
+   "group": "build",
+   "problemMatcher": "$msCompile"
+  }
+ ]
+}

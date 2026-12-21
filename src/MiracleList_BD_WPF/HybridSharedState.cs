@@ -1,18 +1,20 @@
 ﻿using System;
 using System.Globalization;
 using System.Threading;
-using Microsoft.AspNetCore.Components.WebView.Wpf;
 
-namespace BD;
+namespace MiracleList_BD;
 
 /// <summary>
-/// Shared State zwischen WPF und Blazor
+/// Shared State zwischen der jeweiligen Rahmenanwendung (WPF oder Windows Forms) und Blazor
 /// feuert Event AppStateChanged; INotifyPropertyChanged möglich!
 /// </summary>
 public class HybridSharedState
 {
  // DEMO: BD-06: AppState
- public BlazorWebView HostControl { get; set; }
+ // BlazorWebView der Rahmenanwendung (WPF oder Windows Forms), daher Typ object
+ public object HostControl { get; set; }
+ // WebView2-Steuerelement innerhalb des BlazorWebView (WPF oder Windows Forms)
+ public object WebView { get; set; }
 
  private string location = null;
  /// <summary>

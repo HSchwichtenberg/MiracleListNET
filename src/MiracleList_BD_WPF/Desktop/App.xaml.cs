@@ -7,8 +7,9 @@ using System.Threading.Tasks;
 using System.Windows;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using MiracleList_BD;
 
-namespace BD.Desktop;
+namespace MiracleList_BD_WPF.Desktop;
 
 /// <summary>
 /// Interaction logic for App.xaml
@@ -30,12 +31,12 @@ public partial class WPFApp : Application
 
   if (!WebView2Helper.IsWebView2Installed(out string version))
   {
-   var result = MessageBox.Show($"❌ Blazor Desktop erfordert Komponente 'Microsoft Edge WebView2'. Diese wurde auf dem System nicht gefunden!\n\nDie Installation des Edge-Browsers selbst reicht nicht!\n\nSiehe https://developer.microsoft.com/de-de/microsoft-edge/webview2\n\nMöchten Sie die Komponente jetzt herunterladen?", $"{System.Diagnostics.Process.GetCurrentProcess().ProcessName}: WebView2 not found", MessageBoxButton.YesNo);
+   var result = MessageBox.Show(BlazorDesktopUtil.WebView2MissingMessage, $"{System.Diagnostics.Process.GetCurrentProcess().ProcessName}: WebView2 not found", MessageBoxButton.YesNo);
    if (result == MessageBoxResult.Yes)
    {
     System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
     {
-     FileName = "https://developer.microsoft.com/de-de/microsoft-edge/webview2/",
+     FileName = BlazorDesktopUtil.WebView2DownloadURL,
      UseShellExecute = true
     });
    }

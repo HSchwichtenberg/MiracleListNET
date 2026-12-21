@@ -6,8 +6,11 @@ using Microsoft.Data.SqlClient;
 using Microsoft.Extensions.Configuration;
 using MiracleList;
 
-namespace Web;
+namespace MiracleList_BD;
 
+/// <summary>
+/// Implementierung von IAppState für MiracleList_BD_WPF und MiracleList_BD_WinForms
+/// </summary>
 public class AppState : IAppState
 {
  public string Token { get; set; }
@@ -68,5 +71,4 @@ public class AppState : IAppState
  {
   return this.ConnectionStrings;
  }
-
 }

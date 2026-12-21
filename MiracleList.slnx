@@ -17,7 +17,6 @@
     <Project Path="src/MiracleList_BD_WPF/MiracleList_BD_WPF.csproj" />
     <Project Path="src/MiracleList_BD_WinForms/MiracleList_BD_WinForms.csproj" />
     <Project Path="src/MiracleList_BM/MiracleList_BM.csproj">
-      <Platform Solution="Debug|Any CPU" Project="x64" />
       <Build Solution="*|ARM64" Project="false" />
       <Build Solution="*|x64" Project="false" />
       <Deploy Solution="*|Any CPU" />

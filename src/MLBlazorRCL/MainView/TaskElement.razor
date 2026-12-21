@@ -70,15 +70,13 @@
  public EventCallback<BO.Task> TaskDragged { get; set; }
 
  #region ------------ Entfernen von Aufgaben
- DotNetObjectReference<TaskElement> obj;
  /// <summary>
  /// Ereignisbehandlung: Benutzer löscht Aufgabe
  /// </summary>
  public async System.Threading.Tasks.Task RemoveTask(BO.Task t)
  {
-  obj = DotNetObjectReference.Create(this);
+  using var obj = DotNetObjectReference.Create(this);
   await Util.ConfirmDialog("Remove this Task?<br><br><b>#" + t.TaskID + ": " + t.Title, t.TaskID, obj, ConfirmedRemoveTask);
-  obj.Dispose();
  }
 
  /// <summary>

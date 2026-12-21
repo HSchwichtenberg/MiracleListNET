@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.JSInterop;
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace ITVisions.Blazor
@@ -59,7 +60,7 @@ namespace ITVisions.Blazor
    // SkriptDatei laden
    IJSObjectReference skript = await _jsRuntime.InvokeAsync<IJSObjectReference>("import", "/_content/ITVisions.Blazor/Controls/ConfirmDialog.razor.js");
    // Bootstrap-Bestätigungsdialog starten
-   await skript.InvokeVoidAsync("confirmBootstrap", objReferenceForCallback, Callback.Method.Name, id, text, true);
+   await skript.InvokeVoidAsync("confirmBootstrap", CancellationToken.None, objReferenceForCallback, Callback.Method.Name, id, text, true);
   }
 
  }

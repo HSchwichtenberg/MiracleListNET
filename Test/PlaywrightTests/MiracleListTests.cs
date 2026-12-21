@@ -10,8 +10,9 @@ public class MiracleListTests : PageTest
  int anzahlKategorien = 5;
  int anzahlAufgaben = 5;
 
- string anmeldename = "testuser_" + DateTime.Now.ToString().Replace(".", "").Replace(":", "") + "@test.IT-Visions.de";
+ string anmeldename = "testuser_" + Guid.NewGuid().ToString("N") + "@test.IT-Visions.de";
  string kennwort = "geheim";
+ bool tracingStarted;
 
  [TestInitialize()]
  public async Task Initialize()
@@ -24,6 +25,7 @@ public class MiracleListTests : PageTest
    Sources = true,
    Title = TestContext.TestName
   });
+  tracingStarted = true;
   #endregion
  }
 
@@ -31,10 +33,11 @@ public class MiracleListTests : PageTest
  public async Task Cleanup()
  {
   // Tracing beenden und speichern in ZIP-Datei pro Test
-  await Context.Tracing.StopAsync(new()
-  {
-   Path = TestContext.TestName + ".zip"
-  });
+  if (tracingStarted)
+   await Context.Tracing.StopAsync(new()
+   {
+    Path = TestContext.TestName + ".zip"
+   });
  }
 
  [TestMethod]
@@ -175,10 +178,27 @@ public class MiracleListTests : PageTest
   {
    await Page.Locator("#col2 #Remove").Nth(0).ClickAsync();
    await Page.GetByRole(AriaRole.Button, new() { Name = "Yes" }).ClickAsync();
+   await Expect(Page.Locator("#taskCount")).ToHaveTextAsync((anzahlAufgaben - i - 1).ToString());
   }
   await Expect(Page.Locator("#taskCount")).ToHaveTextAsync("0");
   await Page.ScreenshotAsync(new() { Path = "NachDemLoeschen.png" });
   #endregion
+
+  await Page.GetByPlaceholder("Neue Kategorie...").FillAsync("Leere Testkategorie");
+  await Page.GetByPlaceholder("Neue Kategorie...").PressAsync("Enter");
+  var neueKategorie = Page.Locator("#col1 li").Filter(new() { HasText = "Leere Testkategorie" });
+  await Expect(neueKategorie).ToBeVisibleAsync();
+  await neueKategorie.Locator("#Remove").ClickAsync();
+  await Page.GetByRole(AriaRole.Button, new() { Name = "No", Exact = true }).ClickAsync();
+  await Expect(Page.Locator("#confirmModal")).ToBeHiddenAsync();
+  await Expect(neueKategorie).ToBeVisibleAsync();
+  await neueKategorie.Locator("#Remove").ClickAsync();
+  await Page.Locator("#confirmModal [aria-label='Close']").ClickAsync();
+  await Expect(Page.Locator("#confirmModal")).ToBeHiddenAsync();
+  await Expect(neueKategorie).ToBeVisibleAsync();
+  await neueKategorie.Locator("#Remove").ClickAsync();
+  await Page.GetByRole(AriaRole.Button, new() { Name = "Yes", Exact = true }).ClickAsync();
+  await Expect(neueKategorie).ToHaveCountAsync(0);
  }
 
  [TestMethod]
@@ -201,31 +221,37 @@ public class MiracleListTests : PageTest
   await Page.GetByText(aufgabenTitel).ClickAsync();
 
   #region Testaufgabe ändern und speichern
-  await Page.GetByLabel("Titel").ClickAsync();
   aufgabenTitel += " geändert";
-  await Page.GetByLabel("Titel").FillAsync(aufgabenTitel);
   await Page.GetByLabel("Wichtigkeit").SelectOptionAsync(new[] { "A" });
   await Page.Locator("#taskeffort").FillAsync("2.5");
   await Page.Locator("#taskdue").FillAsync(DateTime.Now.ToString("yyyy-MM-dd"));
 
   var inputNeueAufgabe = Page.GetByPlaceholder("Neue Unteraufgabe...");
-  await inputNeueAufgabe.ClickAsync();
-  await inputNeueAufgabe.FillAsync("Unteraufgabe 1");
-  await inputNeueAufgabe.PressAsync("Enter");
-  await inputNeueAufgabe.FillAsync("Unteraufgabe 2");
-  await inputNeueAufgabe.PressAsync("Enter");
-  await inputNeueAufgabe.FillAsync("Unteraufgabe 3");
-  await inputNeueAufgabe.PressAsync("Enter");
+  for (int i = 1; i <= 3; i++)
+  {
+   string unteraufgabe = $"Unteraufgabe {i}";
+   await inputNeueAufgabe.FillAsync(unteraufgabe);
+   await inputNeueAufgabe.PressAsync("Tab");
+   await Expect(Page.GetByText(unteraufgabe, new() { Exact = true })).ToBeVisibleAsync();
+  }
 
   await Page.GetByLabel("Notizen").FillAsync("Eine Notiz zur Testaufgabe");
+  await Page.GetByLabel("Titel").FillAsync(aufgabenTitel);
 
   await Page.GetByRole(AriaRole.Button, new() { Name = "Speichern" }).ClickAsync();
+  await Expect(Page.Locator("#col3")).ToBeHiddenAsync();
   #endregion
 
+  await Page.Locator("#col1 li").Filter(new() { HasText = "Beruf" }).ClickAsync();
+  await Page.Locator("#col1 li").Filter(new() { HasText = "Über die App" }).ClickAsync();
   await Expect(Page.GetByText(aufgabenTitel)).ToHaveTextAsync(aufgabenTitel);
 
   // Suche eine CSS-Klasse list-group-item, die einen Text beinhaltet. Suche in dem list-group-item die Klasse badge
   await Expect(Page.Locator(".list-group-item").Filter(new() { Has = Page.GetByText(aufgabenTitel) }).Locator(".badge")).ToHaveTextAsync("A");
+  await Page.GetByText(aufgabenTitel, new() { Exact = true }).ClickAsync();
+  for (int i = 1; i <= 3; i++)
+   await Expect(Page.GetByText($"Unteraufgabe {i}", new() { Exact = true })).ToBeVisibleAsync();
+  await Expect(Page.GetByLabel("Notizen")).ToHaveValueAsync("Eine Notiz zur Testaufgabe");
 
   await Page.ScreenshotAsync();
  }
@@ -241,20 +267,7 @@ public class MiracleListTests : PageTest
  {
   string TaskName = Guid.NewGuid().ToString();
 
-  // statt statischer URL von Testgenerator
-  string URL = TestContext?.Properties["URL"]?.ToString() ?? "";
-  Assert.IsTrue(URL.IsNotNullOrEmpty());
-  await Page.GotoAsync(URL);
-
-  await Expect(Page.GetByRole(AriaRole.Heading, new() { Name = "Benutzeranmeldung" })).ToBeVisibleAsync();
-
-  await Page.GetByRole(AriaRole.Textbox, new() { Name = "E-Mail-Adresse" }).ClickAsync();
-  await Page.GetByRole(AriaRole.Textbox, new() { Name = "E-Mail-Adresse" }).FillAsync("pwtest");
-  await Page.GetByRole(AriaRole.Textbox, new() { Name = "E-Mail-Adresse" }).PressAsync("Tab");
-  await Page.GetByRole(AriaRole.Textbox, new() { Name = "Kennwort" }).FillAsync("pwtest");
-  await Page.GetByRole(AriaRole.Button, new() { Name = "Anmelden" }).ClickAsync();
-  await Expect(Page.Locator("body")).ToContainTextAsync("pwtest");
-  await Expect(Page.GetByRole(AriaRole.Link, new() { Name = "Logout" })).ToBeVisibleAsync();
+  await Login();
   await Page.GetByRole(AriaRole.Textbox, new() { Name = "Neue Aufgabe..." }).ClickAsync();
   await Page.GetByRole(AriaRole.Textbox, new() { Name = "Neue Aufgabe..." }).FillAsync(TaskName);
   await Page.GetByRole(AriaRole.Textbox, new() { Name = "Neue Aufgabe..." }).PressAsync("Enter");

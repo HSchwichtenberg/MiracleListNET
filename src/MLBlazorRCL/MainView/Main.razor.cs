@@ -330,7 +330,8 @@ public partial class Main : IAsyncDisposable
   this.newTaskTitle = "";
   this.taskFilter = TaskFilter.Alle;
   this.taskSet.Add(t);
-  this.category.TaskSet.Add(t);
+  this.category.TaskSet ??= new List<BO.Task>();
+  if (!ReferenceEquals(this.taskSet, this.category.TaskSet)) this.category.TaskSet.Add(t);
 
   // SignalR
   await SendTaskListUpdate();
@@ -339,15 +340,13 @@ public partial class Main : IAsyncDisposable
 
  #region Entfernen und Ändern 
 
- DotNetObjectReference<Main> obj;
  /// <summary>
  /// Ereignisbehandlung: Benutzer löscht Kategorie
  /// </summary>
  public async System.Threading.Tasks.Task RemoveCategory(BO.Category c)
  {
-  obj = DotNetObjectReference.Create(this);
-  await Util.ConfirmDialog("Löschen der Kategorie #" + c.CategoryID + " mit " + c.TaskSet.Count + " Aufgaben?", c.CategoryID, obj, ConfirmedRemoveCategory);
-  obj.Dispose();
+  using var obj = DotNetObjectReference.Create(this);
+  await Util.ConfirmDialog("Löschen der Kategorie #" + c.CategoryID + " mit " + (c.TaskSet?.Count ?? 0) + " Aufgaben?", c.CategoryID, obj, ConfirmedRemoveCategory);
  }
 
  /// <summary>

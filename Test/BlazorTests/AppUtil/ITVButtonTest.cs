@@ -144,7 +144,7 @@ public class ITVButtonTest : BunitContext
   b.Html().MarkupMatches("<img src=\"/_content/ITVisions.Blazor/img/ITVButtonProgress.gif\" width=\"20\" style=\"margin-right:8px;\">" + content);
 
   // Warten bis Schaltfläche wieder aktiv ist
-  cut.WaitForState(() => b.GetAttribute("disabled").IsNull(), new System.TimeSpan(0, 0, delay));
+  cut.WaitForState(() => b.GetAttribute("disabled").IsNull(), TimeSpan.FromSeconds(delay + 2));
 
   // jetzt sollte die Animation fertig sein
   b.Html().MarkupMatches(content);

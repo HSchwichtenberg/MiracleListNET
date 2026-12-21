@@ -16,7 +16,7 @@ public class AppState : IAppState
 {
 
  /// <summary>
- /// In ML_BS ist das Token die UserID = Zahl
+ /// In ML_BS kann das Token eine UserID oder ein Benutzer-Token sein.
  /// </summary>
  public string Token { get; set; }
  public string Username { get; set; }
@@ -56,7 +56,11 @@ public class AppState : IAppState
  {
   get
   {
-   return Path.Combine("Files", new BL.UserManager(Int32.Parse(Token)).CurrentUser.UserGUID.ToString());
+   var user = Guid.TryParse(Token, out _)
+    ? new BL.UserManager(Token).CurrentUser
+    : new BL.UserManager(Int32.Parse(Token)).CurrentUser;
+   if (user == null) throw new InvalidOperationException("No authenticated user found for the current token.");
+   return Path.Combine("Files", user.UserGUID.ToString());
   }
  }
 

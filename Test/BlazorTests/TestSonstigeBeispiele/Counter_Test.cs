@@ -15,7 +15,10 @@ namespace BlazorTests.TestSonstigeBeispiele
 
  public class CounterPanel_Test : BunitContext
  {
-
+  public CounterPanel_Test()
+  {
+   Services.AddScoped<BlazorUtil>();
+  }
 
   [Fact]
   public void OneClickTest()
@@ -25,6 +28,7 @@ namespace BlazorTests.TestSonstigeBeispiele
    for (int i = 1; i <= 10; i++)
    {
     cut.Find("button").Click();
+    Assert.Contains("Current count: " + i, cut.Markup);
     //cut.GetChangesSinceFirstRender().ShouldHaveSingleTextChange("Current count: " + i);
     // GetChangesSinceFirstRender() Has been completely removed. We saw not much use of it and therefore cut the ties entirely. You can recreate the functionality to some extend with the given OnRender events. (https://steven-giesel.com/blogPost/0827131c-9b33-4c92-a2fa-5dd6616b72f9)
    }

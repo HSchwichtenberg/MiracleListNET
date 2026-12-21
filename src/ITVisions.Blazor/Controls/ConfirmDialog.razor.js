@@ -4,19 +4,24 @@ export function confirmBootstrap(dotnetObj, callbackMethodName, id, text, log = 
  if (log) console.log("confirmBootstrap", dotnetObj, callbackMethodName, id, text);
  // Setze Text
  $("#confirmModalText").html(text);
- function bindConfirmation(selector, result, logLabel) {
-  $(selector).on("click", function () {
-   if (log) console.log(logLabel, id);
-   $("#confirmModal").modal('hide');
-   dotnetObj.invokeMethodAsync(callbackMethodName, id, result);
-   $("#confirmModalText-btn-yes").off();
-   $("#confirmModalText-btn-no").off();
+ return new Promise((resolve, reject) => {
+  const modal = $("#confirmModal");
+  const buttons = $("#confirmModalText-btn-yes, #confirmModalText-btn-no");
+  let answered = false;
+  buttons.one("click.confirmBootstrap", function () {
+   answered = true;
+   buttons.off(".confirmBootstrap");
+   const result = this.id === "confirmModalText-btn-yes";
+   if (log) console.log(this.id, id);
+   modal.modal('hide');
+   dotnetObj.invokeMethodAsync(callbackMethodName, id, result).then(resolve, reject);
   });
- }
- bindConfirmation("#confirmModalText-btn-yes", true, "#confirmModalText-btn-si");
- bindConfirmation("#confirmModalText-btn-no", false, "#confirmModalText-btn-no");
- // Zeige Dialog
- $("#confirmModal").modal();
+  modal.one("hidden.bs.modal.confirmBootstrap", function () {
+   buttons.off(".confirmBootstrap");
+   if (!answered) resolve();
+  });
+  modal.modal();
+ });
 }
 
 // nicht mehr verwendet

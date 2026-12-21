@@ -42,6 +42,7 @@
     Done = false,
     TaskID = Task.TaskID
    };
+  Task.SubTaskSet ??= new List<BO.SubTask>();
   Task.SubTaskSet.Add(newSubTask);
   newSubTaskTitle = "";
  }

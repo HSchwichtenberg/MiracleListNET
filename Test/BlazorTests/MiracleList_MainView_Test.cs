@@ -9,6 +9,7 @@ using BlazorTests.Mocks;
 using BO;
 using ITVisions;
 using ITVisions.Blazor;
+using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.SignalR.Client;
@@ -80,6 +81,7 @@ public class MiracleList_MainView_Test : BunitContext
   string name = "testuser " + Guid.NewGuid();
   var authContext = this.AddAuthorization();
   authContext.SetAuthorized(name);
+  this.Renderer.SetRendererInfo(new RendererInfo("Server", true));
  }
 
  [Fact]
@@ -100,7 +102,7 @@ public class MiracleList_MainView_Test : BunitContext
    var c = categorySet.FirstOrDefault(x => x.CategoryID == categoryID);
    if (c.TaskSet.IsNull()) c.TaskSet = new List<BO.Task>();
   }
-  ).ReturnsAsync((int categoryID) => categorySet.FirstOrDefault(x => x.CategoryID == categoryID).TaskSet);
+  ).ReturnsAsync((int categoryID) => categorySet.FirstOrDefault(x => x.CategoryID == categoryID).TaskSet.ToList());
 
   mockProxy
       .Arrange(x => x.CreateCategoryAsync(
@@ -117,11 +119,11 @@ public class MiracleList_MainView_Test : BunitContext
        return cat;
       });
 
-  mockProxy.Arrange(x => x.CreateTaskAsync(Arg.IsAny<BO.Task>(), Arg.IsAny<string>())).DoInstead((BO.Task t) =>
+  int nextTaskId = 4;
+  mockProxy.Arrange(x => x.CreateTaskAsync(Arg.IsAny<BO.Task>(), Arg.IsAny<string>())).ReturnsAsync((BO.Task t) =>
   {
-   var c = categorySet.FirstOrDefault(x => x.CategoryID == t.CategoryID);
-   if (c.TaskSet.IsNull()) c.TaskSet = new List<BO.Task>();
-   c.TaskSet.Add(new Task());
+   t.TaskID = nextTaskId++;
+   return t;
   });
 
   mockProxy.Arrange(x => x.DeleteTaskAsync(Arg.IsAny<int>(), Arg.IsAny<string>())).DoInstead((int id) =>
